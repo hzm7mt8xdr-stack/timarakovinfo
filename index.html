@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Визитка — Tima Rakoв</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- ПОРТРЕТНЫЙ ОВЕРЛЕЙ (попросит перевернуть телефон) -->
+  <div id="rotateOverlay" class="rotate-overlay hidden">
+    <div class="rotate-inner">
+      <div class="rotate-icon">📱➡️↔️</div>
+      <div class="rotate-text">Поверните устройство в горизонтальное положение</div>
+    </div>
+  </div>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader">
+    <img src="{{ url_for('static', filename='img/ufo.svg') }}" alt="ufo" class="ufo" />
+    <div class="loader-text">Загрузка...</div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main" class="main hidden">
+    <aside class="left-panel">
+      <div class="logo-cat">😼</div>
+      <nav class="side-nav">
+        <a>обо мне</a>
+        <a>типология</a>
+        <a>кинны</a>
+        <a>фandomы</a>
+      </nav>
+      <div class="chibi"><img src="{{ url_for('static', filename='img/avatar.png') }}" alt="chibi"></div>
+    </aside>
+
+    <section class="center-panel">
+      <div class="card glass">
+        <div class="info">
+          <div class="patent">ПАТЕНТ НА ДИЗАЙН</div>
+          <div class="date">ДЕЙСТВУЕТ С <span>19.02.2026</span></div>
+          <div class="owner">Владелец: <strong>fusu3idie</strong></div>
+        </div>
+
+        <div class="player">
+          <div class="player-visual">
+            <img id="heroImage" src="{{ url_for('static', filename='img/hero_before.png') }}" alt="hero">
+            <div class="player-controls">
+              <button id="playBtn" class="play-btn">▶</button>
+            </div>
+          </div>
+          <div class="track-info">Тутутуту Уауауауауауа</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <div class="big-hero">
+        <img id="rightHero" src="{{ url_for('static', filename='img/hero_after.png') }}" alt="hero-right">
+        <div class="green-frame" id="greenFrame"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- модальное окно поверх меню -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h3>Здарова!</h3>
+      <p>Хочешь связаться? <br><a href="#">Написать в Telegram</a></p>
+    </div>
+  </div>
+
+  <audio id="audio" src="{{ url_for('static', filename='audio/track.mp3') }}"></audio>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
